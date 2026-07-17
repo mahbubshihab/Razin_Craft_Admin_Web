@@ -7,4 +7,6 @@ export interface SiteSettings {
   youtubeChannelUrl: string;
   privacyPolicy: string;
   termsConditions: string;
+  youtubeApiKey?: string;
+  youtubeChannelId?: string;
 }

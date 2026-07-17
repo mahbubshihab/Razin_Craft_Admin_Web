@@ -23,11 +23,17 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
     youtubeChannelUrl: '',
     privacyPolicy: '',
     termsConditions: '',
+    youtubeApiKey: '',
+    youtubeChannelId: '',
   });
 
   useEffect(() => {
     if (initialData) {
-      setFormData(initialData);
+      setFormData({
+        ...initialData,
+        youtubeApiKey: initialData.youtubeApiKey || '',
+        youtubeChannelId: initialData.youtubeChannelId || '',
+      });
     }
   }, [initialData]);
 
@@ -46,8 +52,12 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-6 bg-[#121216] border border-[#22222a] p-6 md:p-8 rounded-xl max-w-4xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex flex-col space-y-1.5 col-span-2">
+          <h3 className="text-white font-bold text-base border-b border-[#22222a] pb-2">🌐 General Settings</h3>
+        </div>
+
         <div className="flex flex-col space-y-1.5">
-          <label className="text-gray-300 text-sm font-semibold">হোয়াটসঅ্যাপ নম্বর (সরাসরি লিঙ্ক তৈরির জন্য)</label>
+          <label className="text-gray-300 text-sm font-semibold">WhatsApp Number</label>
           <input
             type="text"
             name="whatsappNumber"
@@ -60,7 +70,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
 
         <div className="flex flex-col space-y-1.5">
-          <label className="text-gray-300 text-sm font-semibold">ওয়েবসাইট টাইটেল (ইউজার সাইটের নাম)</label>
+          <label className="text-gray-300 text-sm font-semibold">Website Title</label>
           <input
             type="text"
             name="siteTitle"
@@ -73,7 +83,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
 
         <div className="flex flex-col space-y-1.5">
-          <label className="text-gray-300 text-sm font-semibold">যোগাযোগের ইমেইল অ্যাড্রেস</label>
+          <label className="text-gray-300 text-sm font-semibold">Contact Email</label>
           <input
             type="email"
             name="contactEmail"
@@ -86,7 +96,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
 
         <div className="flex flex-col space-y-1.5">
-          <label className="text-gray-300 text-sm font-semibold">ডিসকর্ড জয়েন লিঙ্ক (Discord Invite Link)</label>
+          <label className="text-gray-300 text-sm font-semibold">Discord Invite Link</label>
           <input
             type="url"
             name="discordLink"
@@ -98,7 +108,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
 
         <div className="flex flex-col space-y-1.5 md:col-span-2">
-          <label className="text-gray-300 text-sm font-semibold">ইউটিউব চ্যানেল ইউআরএল (YouTube Channel Link)</label>
+          <label className="text-gray-300 text-sm font-semibold">YouTube Channel Link</label>
           <input
             type="url"
             name="youtubeChannelUrl"
@@ -109,38 +119,70 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
           />
         </div>
 
+        <div className="flex flex-col space-y-1.5 col-span-2 pt-4">
+          <h3 className="text-white font-bold text-base border-b border-[#22222a] pb-2">🔑 YouTube API Configuration</h3>
+        </div>
+
+        <div className="flex flex-col space-y-1.5">
+          <label className="text-gray-300 text-sm font-semibold">YouTube API Key</label>
+          <input
+            type="text"
+            name="youtubeApiKey"
+            value={formData.youtubeApiKey}
+            onChange={handleChange}
+            placeholder="AIzaSy..."
+            className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm"
+          />
+        </div>
+
+        <div className="flex flex-col space-y-1.5">
+          <label className="text-gray-300 text-sm font-semibold">YouTube Channel ID</label>
+          <input
+            type="text"
+            name="youtubeChannelId"
+            value={formData.youtubeChannelId}
+            onChange={handleChange}
+            placeholder="UCC27GKzULucItT8cu519mig"
+            className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm"
+          />
+        </div>
+
+        <div className="flex flex-col space-y-1.5 col-span-2 pt-4">
+          <h3 className="text-white font-bold text-base border-b border-[#22222a] pb-2">📝 Pages Content</h3>
+        </div>
+
         <div className="flex flex-col space-y-1.5 md:col-span-2">
-          <label className="text-gray-300 text-sm font-semibold">আমাদের সম্পর্কে (About Text)</label>
+          <label className="text-gray-300 text-sm font-semibold">About Text</label>
           <textarea
             name="aboutText"
             rows={4}
             value={formData.aboutText}
             onChange={handleChange}
-            placeholder="চ্যানেলের বিস্তারিত বিবরণ এখানে লিখুন..."
+            placeholder="Write about channel..."
             className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm resize-none"
           />
         </div>
 
         <div className="flex flex-col space-y-1.5 md:col-span-2">
-          <label className="text-gray-300 text-sm font-semibold">প্রাইভেসি পলিসি বিবরণ (Privacy Policy Page Content)</label>
+          <label className="text-gray-300 text-sm font-semibold">Privacy Policy Page Content</label>
           <textarea
             name="privacyPolicy"
             rows={5}
             value={formData.privacyPolicy}
             onChange={handleChange}
-            placeholder="প্রাইভেসি পলিসি টেক্সট..."
+            placeholder="Privacy policy content..."
             className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm resize-none"
           />
         </div>
 
         <div className="flex flex-col space-y-1.5 md:col-span-2">
-          <label className="text-gray-300 text-sm font-semibold">শর্তাবলী ও নীতিমালা বিবরণ (Terms & Conditions Content)</label>
+          <label className="text-gray-300 text-sm font-semibold">Terms & Conditions Content</label>
           <textarea
             name="termsConditions"
             rows={5}
             value={formData.termsConditions}
             onChange={handleChange}
-            placeholder="শর্তাবলী টেক্সট..."
+            placeholder="Terms conditions content..."
             className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm resize-none"
           />
         </div>
@@ -152,7 +194,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
           disabled={submitting}
           className="bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-8 py-3 rounded-lg text-sm uppercase tracking-wider transition-all duration-300 disabled:opacity-50 shadow-[0_0_15px_rgba(255,0,60,0.2)]"
         >
-          {submitting ? 'সংরক্ষণ করা হচ্ছে...' : 'সেটিংস সংরক্ষণ করুন'}
+          {submitting ? 'Saving Settings...' : 'Save Settings'}
         </button>
       </div>
     </form>
