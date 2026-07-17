@@ -16,7 +16,7 @@ export const LoginForm: React.FC = () => {
       <div className="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,#ff003c_0%,#a855f7_25%,transparent_50%,transparent_100%)] z-0" />
 
       {/* 2. The inner glassmorphic card container */}
-      <div className="relative z-10 w-full bg-[#0a0a0f]/85 backdrop-blur-3xl rounded-[23px] p-8 md:p-10 space-y-8 flex flex-col justify-between">
+      <div className="relative z-10 w-full bg-[#0a0a0f]/90 backdrop-blur-3xl rounded-[23px] p-8 md:p-10 space-y-8 flex flex-col justify-between">
         
         {/* Dynamic diagonal shine effect */}
         <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white/5 opacity-40 group-hover:animate-shimmer" />
@@ -24,7 +24,7 @@ export const LoginForm: React.FC = () => {
         {/* Header section with gaming logo design */}
         <div className="text-center space-y-3 relative z-10">
           <div className="inline-block px-3 py-1 bg-[#ff003c]/15 text-[#ff003c] border border-[#ff003c]/30 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse">
-            Secure System
+            Terminal Access
           </div>
           
           <h2 className="text-4xl font-black text-white tracking-widest uppercase">
@@ -34,7 +34,7 @@ export const LoginForm: React.FC = () => {
           <div className="flex justify-center items-center space-x-2">
             <span className="h-[2px] w-8 bg-gradient-to-r from-transparent to-[#ff003c]"></span>
             <p className="text-gray-400 text-xs tracking-widest uppercase font-black">
-              Control Dashboard
+              Management Portal
             </p>
             <span className="h-[2px] w-8 bg-gradient-to-l from-transparent to-[#ff003c]"></span>
           </div>
@@ -49,14 +49,14 @@ export const LoginForm: React.FC = () => {
         {/* Warning/Guide message */}
         <div className="space-y-6 relative z-10">
           <p className="text-gray-400 text-xs text-center leading-relaxed font-semibold">
-            Authorized personnel only. Authenticate using your registered Google administrator credentials to proceed.
+            Access to this workstation is restricted. Please authenticate using authorized administrator credentials to launch the control dashboard.
           </p>
 
-          {/* Shimmering Google Sign-in button */}
+          {/* Premium Dark Glass Google Sign-in button (No solid white block) */}
           <button
             onClick={handleGoogleLogin}
             disabled={submitting}
-            className="btn-shimmer w-full flex items-center justify-center space-x-3 bg-white hover:bg-gray-100 text-gray-900 py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all duration-300 disabled:opacity-50 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] cursor-pointer"
+            className="w-full flex items-center justify-center space-x-3 bg-black/40 hover:bg-[#ff003c]/10 text-white border border-[#22222a] hover:border-[#ff003c] py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all duration-300 disabled:opacity-50 shadow-[0_0_15px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(255,0,60,0.25)] cursor-pointer"
           >
             {/* Google Icon SVG */}
             <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -77,7 +77,7 @@ export const LoginForm: React.FC = () => {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
               />
             </svg>
-            <span className="font-extrabold">{submitting ? 'Verifying Session...' : 'Sign In with Google'}</span>
+            <span className="font-extrabold tracking-widest">{submitting ? 'Authenticating...' : 'Sign In with Google'}</span>
           </button>
         </div>
 
