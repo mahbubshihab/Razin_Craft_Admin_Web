@@ -9,6 +9,21 @@ interface VideoTableProps {
   onDelete: (id: string) => void;
 }
 
+// Client-side helper to identify Shorts by duration (<= 60 seconds) or snippet hashtags
+export const isVideoShort = (durationStr?: string, title?: string, desc?: string): boolean => {
+  const checkTexts = `${title || ''} ${desc || ''}`.toLowerCase();
+  if (checkTexts.includes('#shorts') || checkTexts.includes('short')) return true;
+  
+  if (!durationStr) return false;
+  const matches = durationStr.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!matches) return false;
+  const hours = parseInt(matches[1] || '0', 10);
+  const minutes = parseInt(matches[2] || '0', 10);
+  const seconds = parseInt(matches[3] || '0', 10);
+  const totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+  return totalSeconds > 0 && totalSeconds <= 60;
+};
+
 export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
   if (videos.length === 0) {
     return (
@@ -37,9 +52,11 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
     return result;
   };
 
-  // Helper: Format stats values (e.g. 15400 -> 15.4K)
-  const formatNumber = (num?: number) => {
-    if (num === undefined || num === null) return '0';
+  // Helper: Format statistics string values (e.g. "15400" -> 15.4K)
+  const formatNumber = (numStr?: string) => {
+    if (!numStr) return '0';
+    const num = parseInt(numStr, 10);
+    if (isNaN(num)) return '0';
     if (num >= 1000000) {
       return `${(num / 1000000).toFixed(1)}M`;
     }
@@ -73,17 +90,22 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
   };
 
   const getThumbnailUrl = (video: Video) => {
-    if (!video.thumbnails) return 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=640';
-    const thumbs = video.thumbnails;
+    if (!video.snippet?.thumbnails) return 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=640';
+    const thumbs = video.snippet.thumbnails;
     return thumbs.high?.url || thumbs.medium?.url || thumbs.standard?.url || thumbs.default?.url || '';
   };
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
       {videos.map((video) => {
-        const isShort = video.type === 'short';
-        const duration = isShort ? 'Shorts' : formatDuration(video.duration);
-        const relativeTime = formatRelativeTime(video.publishedAt);
+        const snippet = video.snippet || {};
+        const stats = video.statistics || {};
+        const content = video.contentDetails || {};
+
+        const videoUrl = `https://www.youtube.com/watch?v=${video.id}`;
+        const isShort = isVideoShort(content.duration, snippet.title, snippet.description);
+        const duration = isShort ? 'Shorts' : formatDuration(content.duration);
+        const relativeTime = formatRelativeTime(snippet.publishedAt);
         const thumbnailUrl = getThumbnailUrl(video);
 
         return (
@@ -95,7 +117,7 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
             <div className="relative aspect-video w-full bg-black overflow-hidden border-b border-[#22222a]/80">
               <img 
                 src={thumbnailUrl} 
-                alt={video.title}
+                alt={snippet.title}
                 className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                 loading="lazy"
               />
@@ -115,7 +137,7 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
                   ? 'bg-red-500/10 text-red-500 border-red-500/20' 
                   : 'bg-blue-500/10 text-blue-500 border-blue-500/20'
               }`}>
-                {video.type}
+                {isShort ? 'short' : 'long'}
               </span>
             </div>
 
@@ -124,20 +146,20 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
               <div className="space-y-2">
                 {/* Title */}
                 <h4 className="font-extrabold text-white text-sm line-clamp-2 leading-snug">
-                  {video.title}
+                  {snippet.title}
                 </h4>
 
                 {/* Description Snippet */}
-                {video.description && (
+                {snippet.description && (
                   <p className="text-gray-500 text-[11px] line-clamp-2 leading-relaxed">
-                    {video.description}
+                    {snippet.description}
                   </p>
                 )}
 
                 {/* Tags Section */}
-                {video.tags && video.tags.length > 0 && (
+                {snippet.tags && snippet.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1.5">
-                    {video.tags.slice(0, 3).map((tag, idx) => (
+                    {snippet.tags.slice(0, 3).map((tag, idx) => (
                       <span 
                         key={idx} 
                         className="text-[9px] font-bold bg-[#1e1e26] border border-[#2d2d3a] px-2 py-0.5 rounded text-gray-400 uppercase tracking-wide truncate max-w-[90px]"
@@ -157,17 +179,17 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
                   <div className="flex items-center space-x-2.5">
                     <span className="flex items-center space-x-1" title="Views">
                       <span>👁️</span>
-                      <span>{formatNumber(video.viewCount)}</span>
+                      <span>{formatNumber(stats.viewCount)}</span>
                     </span>
                     <span>•</span>
                     <span className="flex items-center space-x-1" title="Likes">
                       <span>👍</span>
-                      <span>{formatNumber(video.likeCount)}</span>
+                      <span>{formatNumber(stats.likeCount)}</span>
                     </span>
                     <span>•</span>
                     <span className="flex items-center space-x-1" title="Comments">
                       <span>💬</span>
-                      <span>{formatNumber(video.commentCount)}</span>
+                      <span>{formatNumber(stats.commentCount)}</span>
                     </span>
                   </div>
                   {relativeTime && (
@@ -180,7 +202,7 @@ export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
                 {/* Buttons Action bar */}
                 <div className="flex items-center gap-2">
                   <a
-                    href={video.url}
+                    href={videoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-grow flex items-center justify-center space-x-1 bg-white/5 hover:bg-white/10 border border-[#22222a] hover:border-gray-700 text-white font-bold py-2 rounded-xl text-xs transition-colors duration-200"

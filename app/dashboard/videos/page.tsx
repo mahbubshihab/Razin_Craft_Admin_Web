@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useVideoAdmin } from '../../../features/videos/hooks/useVideoAdmin';
-import { VideoTable } from '../../../features/videos/components';
+import { VideoTable, isVideoShort } from '../../../features/videos/components/VideoTable';
 import { syncYouTubeVideos } from '../../../features/videos/services/videoSyncService';
 import { LoadingSpinner, ConfirmModal } from '../../../components';
 
@@ -37,15 +37,28 @@ export default function AdminVideosPage() {
     }
   };
 
-  // Video Stats based on raw list
+  // Video Stats computed dynamically from pure Youtube resource fields
   const totalVideos = videos.length;
-  const longVideosCount = videos.filter((v) => v.type === 'long').length;
-  const shortsCount = videos.filter((v) => v.type === 'short').length;
+  
+  const longVideosCount = videos.filter((v) => {
+    const snippet = v.snippet || {};
+    const content = v.contentDetails || {};
+    return !isVideoShort(content.duration, snippet.title, snippet.description);
+  }).length;
+
+  const shortsCount = videos.filter((v) => {
+    const snippet = v.snippet || {};
+    const content = v.contentDetails || {};
+    return isVideoShort(content.duration, snippet.title, snippet.description);
+  }).length;
 
   // Filtered video list to display
   const filteredVideos = videos.filter((v) => {
     if (activeFilter === 'all') return true;
-    return v.type === activeFilter;
+    const snippet = v.snippet || {};
+    const content = v.contentDetails || {};
+    const isShort = isVideoShort(content.duration, snippet.title, snippet.description);
+    return activeFilter === 'short' ? isShort : !isShort;
   });
 
   return (

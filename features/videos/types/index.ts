@@ -1,35 +1,48 @@
-import { Timestamp } from 'firebase/firestore';
-
-export interface VideoThumbnail {
+export interface YoutubeThumbnail {
   url: string;
   width: number;
   height: number;
 }
 
-export interface VideoThumbnails {
-  default?: VideoThumbnail;
-  medium?: VideoThumbnail;
-  high?: VideoThumbnail;
-  standard?: VideoThumbnail;
-  maxres?: VideoThumbnail;
+export interface YoutubeThumbnails {
+  default?: YoutubeThumbnail;
+  medium?: YoutubeThumbnail;
+  high?: YoutubeThumbnail;
+  standard?: YoutubeThumbnail;
+  maxres?: YoutubeThumbnail;
+}
+
+export interface YoutubeVideoSnippet {
+  publishedAt: string;
+  channelId: string;
+  title: string;
+  description: string;
+  thumbnails: YoutubeThumbnails;
+  channelTitle: string;
+  tags?: string[];
+  categoryId: string;
+  liveBroadcastContent: string;
+}
+
+export interface YoutubeVideoContentDetails {
+  duration: string;     // ISO 8601 duration e.g. "PT15M30S"
+  dimension: string;    // "2d" | "3d"
+  definition: string;   // "hd" | "sd"
+  caption: string;      // "true" | "false"
+  licensedContent: boolean;
+  projection: string;
+}
+
+export interface YoutubeVideoStatistics {
+  viewCount: string;
+  likeCount: string;
+  favoriteCount: string;
+  commentCount: string;
 }
 
 export interface Video {
   id: string;
-  title: string;
-  url: string;
-  type: 'long' | 'short';
-  isPopular: boolean;
-  createdAt: Timestamp;
-  
-  // Extended YouTube API Analytics & Metadata
-  description?: string;
-  publishedAt?: string; // ISO date string
-  thumbnails?: VideoThumbnails;
-  duration?: string;     // ISO 8601 duration e.g. "PT15M30S"
-  definition?: string;   // "hd" | "sd"
-  viewCount?: number;
-  likeCount?: number;
-  commentCount?: number;
-  tags?: string[];
+  snippet: YoutubeVideoSnippet;
+  contentDetails: YoutubeVideoContentDetails;
+  statistics: YoutubeVideoStatistics;
 }
