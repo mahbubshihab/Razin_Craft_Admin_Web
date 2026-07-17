@@ -4,6 +4,8 @@ export interface SiteSettings {
   contactEmail: string;
   privacyPolicy: string;
   termsConditions: string;
+  bannerUrl?: string;
+  bannerUrls?: string[];
   
   // Social Media Links & Active Toggles
   whatsappNumber: string;

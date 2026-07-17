@@ -45,4 +45,10 @@ export interface Video {
   snippet: YoutubeVideoSnippet;
   contentDetails: YoutubeVideoContentDetails;
   statistics: YoutubeVideoStatistics;
+  isShort?: boolean;
+  viewCountNum?: number;
+  likeCountNum?: number;
+  commentCountNum?: number;
+  favoriteCountNum?: number;
 }
+

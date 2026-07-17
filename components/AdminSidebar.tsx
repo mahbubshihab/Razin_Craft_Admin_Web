@@ -61,8 +61,14 @@ export const AdminSidebar: React.FC = () => {
       {/* 1. DESKTOP VIEW SIDEBAR */}
       <aside className="hidden md:flex w-64 bg-[#111115] border-r border-[#22222a] flex-col justify-between min-h-screen text-gray-300">
         <div className="p-6 space-y-8">
-          <div className="flex items-center space-x-2">
-            <span className="font-extrabold text-xl tracking-wider text-white">
+          <div className="flex items-center space-x-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/logo.png" 
+              alt="RazinCraft Logo" 
+              className="w-8 h-8 rounded-full border border-[#ff003c]/30 shadow-[0_0_8px_rgba(255,0,60,0.3)] object-cover"
+            />
+            <span className="font-extrabold text-xl tracking-wider text-white font-heading">
               RAZIN<span className="text-[#ff003c]">CRAFT</span> <span className="text-xs text-gray-500 font-normal">ADMIN</span>
             </span>
           </div>

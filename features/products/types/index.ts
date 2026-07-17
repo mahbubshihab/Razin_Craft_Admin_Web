@@ -4,7 +4,10 @@ export interface Product {
   id: string;
   name: string;
   description: string;
-  price: string;
+  price?: string;
+  regularPrice?: string;
+  sellPrice?: string;
   isActive: boolean;
+  imageUrl?: string;
   createdAt: Timestamp;
 }

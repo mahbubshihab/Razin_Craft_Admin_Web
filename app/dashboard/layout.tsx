@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../lib/firebaseClient';
-import AuthGuard from '../../components/AuthGuard';
-import AdminSidebar from '../../components/AdminSidebar';
+import { AuthGuard, AdminSidebar, ConfirmModal } from '../../components';
 
 export default function DashboardLayout({
   children,
@@ -15,6 +14,7 @@ export default function DashboardLayout({
   const router = useRouter();
   const pathname = usePathname();
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   // Get active short title based on path
   const getPageTitle = () => {
@@ -26,14 +26,18 @@ export default function DashboardLayout({
     return 'Console';
   };
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
+    setShowLogoutConfirm(true);
+  };
+
+  const confirmLogout = async () => {
     try {
-      if (confirm('Are you sure you want to log out?')) {
-        await signOut(auth);
-        router.replace('/');
-      }
+      await signOut(auth);
+      router.replace('/');
     } catch (error) {
       console.error('Logout error:', error);
+    } finally {
+      setShowLogoutConfirm(false);
     }
   };
 
@@ -124,6 +128,14 @@ export default function DashboardLayout({
           </main>
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={showLogoutConfirm}
+        title="লগ আউট নিশ্চিতকরণ"
+        message="আপনি কি নিশ্চিত যে আপনি এই প্যানেল থেকে লগ আউট করতে চান?"
+        onConfirm={confirmLogout}
+        onCancel={() => setShowLogoutConfirm(false)}
+      />
     </AuthGuard>
   );
 }

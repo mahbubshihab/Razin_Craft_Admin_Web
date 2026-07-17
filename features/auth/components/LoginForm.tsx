@@ -27,6 +27,15 @@ export const LoginForm: React.FC = () => {
             Terminal Access
           </div>
           
+          <div className="flex justify-center mb-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/logo.png" 
+              alt="RazinCraft Logo" 
+              className="w-16 h-16 rounded-full border border-[#ff003c]/30 shadow-[0_0_15px_rgba(255,0,60,0.4)] object-cover"
+            />
+          </div>
+          
           <h2 className="text-4xl font-black text-white tracking-widest uppercase">
             RAZIN<span className="text-[#ff003c] glow-text-primary">CRAFT</span>
           </h2>
