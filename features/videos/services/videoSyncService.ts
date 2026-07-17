@@ -5,6 +5,17 @@ import { db } from '../../../lib/firebaseClient';
 const YOUTUBE_API_KEY = "AIzaSyARqfD6NgIU2g7q5bjmMXaovOW4pRakAGY";
 const YOUTUBE_CHANNEL_ID = "UCC27GKzULucItT8cu519mig";
 
+// Helper: Convert ISO 8601 duration (e.g. PT1M5S) to total seconds
+const getDurationInSeconds = (durationStr?: string): number => {
+  if (!durationStr) return 0;
+  const matches = durationStr.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!matches) return 0;
+  const hours = parseInt(matches[1] || '0', 10);
+  const minutes = parseInt(matches[2] || '0', 10);
+  const seconds = parseInt(matches[3] || '0', 10);
+  return (hours * 3600) + (minutes * 60) + seconds;
+};
+
 export const syncYouTubeVideos = async (): Promise<{ success: boolean; count: number; message: string }> => {
   try {
     // 1. Fetch Channel Uploads Playlist ID
@@ -65,10 +76,13 @@ export const syncYouTubeVideos = async (): Promise<{ success: boolean; count: nu
       const tags = snippet.tags || [];
       const thumbnails = snippet.thumbnails || {};
 
+      // Parse duration to seconds to accurately identify Shorts (<= 60 seconds)
+      const durationSeconds = getDurationInSeconds(contentDetails.duration);
+      
       const isShort = 
+        (durationSeconds > 0 && durationSeconds <= 60) || 
         title.toLowerCase().includes('#shorts') || 
-        description.toLowerCase().includes('#shorts') ||
-        title.toLowerCase().includes('short');
+        description.toLowerCase().includes('#shorts');
 
       // Prepare payload with comprehensive analytics parameters
       const videoData = {
