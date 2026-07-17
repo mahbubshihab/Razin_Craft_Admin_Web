@@ -26,13 +26,101 @@
   }
 }
 
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a24;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff003c;
+}
+
 body {
-  background-color: #0d0d0f;
+  background-color: #050508;
   color: #f5f5f7;
   font-family: 'Outfit', sans-serif;
   overflow-x: hidden;
+  /* Futuristic Tech Grid Overlay */
+  background-image: 
+    linear-gradient(rgba(255, 0, 60, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 60, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Neon Border Glow Animation */
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(255, 0, 60, 0.3);
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.15);
+  }
+  50% {
+    border-color: rgba(255, 0, 60, 0.8);
+    box-shadow: 0 0 35px rgba(255, 0, 60, 0.4);
+  }
+}
+
+.gaming-card {
+  background: rgba(13, 13, 17, 0.75);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 0, 60, 0.3);
+  animation: borderGlow 6s infinite ease-in-out;
+}
+
+/* Pulsing background lights */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.15);
+  }
+}
+
+.glow-ambient {
+  animation: pulseGlow 8s infinite ease-in-out;
+}
+
+.glow-text-primary {
+  text-shadow: 0 0 15px rgba(255, 0, 60, 0.6);
+}
+
+/* Shimmer button animation */
+@keyframes shimmer {
+  100% {
+    left: 125%;
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(30deg);
+  transition: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer 1.2s ease-in-out infinite;
 }

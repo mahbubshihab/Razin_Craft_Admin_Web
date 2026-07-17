@@ -11,34 +11,46 @@ export const LoginForm: React.FC = () => {
   };
 
   return (
-    <div className="glass-panel border border-[#22222a] p-8 rounded-2xl w-full max-w-md shadow-2xl space-y-6 relative overflow-hidden group">
-      {/* Background neon accent pulses */}
-      <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#ff003c]/10 rounded-full blur-3xl opacity-100 group-hover:bg-[#ff003c]/20 transition-all duration-700"></div>
+    <div className="gaming-card p-10 rounded-3xl w-full max-w-md space-y-8 relative overflow-hidden group">
+      {/* Dynamic diagonal shine effect */}
+      <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white/10 opacity-40 group-hover:animate-shimmer" />
 
-      <div className="text-center space-y-2 relative z-10">
-        <h2 className="text-3xl font-black text-white tracking-wider">
+      {/* Header section with gaming logo design */}
+      <div className="text-center space-y-3 relative z-10">
+        <div className="inline-block px-3 py-1 bg-[#ff003c]/15 text-[#ff003c] border border-[#ff003c]/30 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse">
+          Secure System
+        </div>
+        
+        <h2 className="text-4xl font-black text-white tracking-widest uppercase">
           RAZIN<span className="text-[#ff003c] glow-text-primary">CRAFT</span>
         </h2>
-        <p className="text-gray-400 text-xs tracking-widest uppercase font-bold">
-          Admin Portal Console
-        </p>
+        
+        <div className="flex justify-center items-center space-x-2">
+          <span className="h-[2px] w-8 bg-gradient-to-r from-transparent to-[#ff003c]"></span>
+          <p className="text-gray-400 text-xs tracking-widest uppercase font-black">
+            Control Dashboard
+          </p>
+          <span className="h-[2px] w-8 bg-gradient-to-l from-transparent to-[#ff003c]"></span>
+        </div>
       </div>
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/30 text-red-500 px-4 py-3 rounded-xl text-xs text-center font-bold relative z-10">
+        <div className="bg-[#ff003c]/10 border border-[#ff003c]/30 text-[#ff003c] px-4 py-3.5 rounded-xl text-xs text-center font-bold relative z-10 animate-shake">
           {error}
         </div>
       )}
 
+      {/* Warning/Guide message */}
       <div className="space-y-6 relative z-10">
-        <p className="text-gray-400 text-xs text-center leading-relaxed font-medium">
-          Secure dashboard login. Authenticate using your registered Google admin email address to access administrative capabilities.
+        <p className="text-gray-400 text-xs text-center leading-relaxed font-semibold">
+          Authorized personnel only. Authenticate using your registered Google administrator credentials to proceed.
         </p>
 
+        {/* Shimmering Google Sign-in button */}
         <button
           onClick={handleGoogleLogin}
           disabled={submitting}
-          className="w-full flex items-center justify-center space-x-3 bg-white hover:bg-gray-100 text-gray-900 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest transition-all duration-300 disabled:opacity-50 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.35)] cursor-pointer"
+          className="btn-shimmer w-full flex items-center justify-center space-x-3 bg-white hover:bg-gray-100 text-gray-900 py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all duration-300 disabled:opacity-50 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] cursor-pointer"
         >
           {/* Google Icon SVG */}
           <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -61,6 +73,12 @@ export const LoginForm: React.FC = () => {
           </svg>
           <span className="font-extrabold">{submitting ? 'Verifying Session...' : 'Sign In with Google'}</span>
         </button>
+      </div>
+
+      {/* Small subtle tech details */}
+      <div className="pt-2 text-center relative z-10 flex justify-center items-center space-x-1.5 text-[9px] text-[#55556a] font-bold tracking-widest uppercase">
+        <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping"></span>
+        <span>Secure Connection Established</span>
       </div>
     </div>
   );
