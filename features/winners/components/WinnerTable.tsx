@@ -12,13 +12,13 @@ export const WinnerTable: React.FC<WinnerTableProps> = ({ winners, onEdit, onDel
   if (winners.length === 0) {
     return (
       <div className="text-center py-12 bg-[#121216] border border-[#22222a] rounded-xl text-gray-400 font-semibold">
-        কোনো বিজয়ীদের তালিকা পাওয়া যায়নি।
+        No winners found.
       </div>
     );
   }
 
   return (
-    <DataTable headers={['বিজয়ীর নাম', 'ইভেন্ট নাম', 'পুরস্কার', 'ঘোষণার তারিখ', 'অ্যাকশন']}>
+    <DataTable headers={['Winner Name', 'Event Name', 'Prize Won', 'Announced Date', 'Actions']}>
       {winners.map((winner) => (
         <tr key={winner.id} className="hover:bg-white/5 transition-colors">
           <td className="py-4 px-6 font-semibold text-gray-100">{winner.name}</td>
@@ -30,13 +30,13 @@ export const WinnerTable: React.FC<WinnerTableProps> = ({ winners, onEdit, onDel
               onClick={() => onEdit(winner)}
               className="text-xs bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg transition-colors"
             >
-              সংশোধন
+              Edit
             </button>
             <button
               onClick={() => onDelete(winner.id)}
               className="text-xs bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-3 py-1.5 rounded-lg transition-colors"
             >
-              ডিলিট
+              Delete
             </button>
           </td>
         </tr>

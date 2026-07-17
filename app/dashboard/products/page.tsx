@@ -49,8 +49,8 @@ export default function AdminProductsPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-white">🛒 স্টোর প্রোডাক্টস ম্যানেজমেন্ট</h1>
-          <p className="text-gray-400 text-sm mt-1">মাইনক্রাফট গেম ও কেপস প্রোডাক্ট যোগ, অ্যাক্টিভেশন এবং মূল্য পরিবর্তন করুন।</p>
+          <h1 className="text-3xl font-extrabold text-white">🛒 Store Products Management</h1>
+          <p className="text-gray-400 text-sm mt-1">Create, edit, toggle active status, and set prices for Minecraft caps and accounts.</p>
         </div>
 
         {!formOpen && (
@@ -61,7 +61,7 @@ export default function AdminProductsPage() {
             }}
             className="bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-6 py-2.5 rounded-lg text-sm transition-all duration-300 shadow-[0_0_15px_rgba(255,0,60,0.2)]"
           >
-            নতুন প্রোডাক্ট যোগ করুন
+            Add New Product
           </button>
         )}
       </div>
@@ -94,8 +94,8 @@ export default function AdminProductsPage() {
 
       <ConfirmModal
         isOpen={deleteId !== null}
-        title="প্রোডাক্ট ডিলিট কনফার্মেশন"
-        message="আপনি কি নিশ্চিত যে এই প্রোডাক্টটি স্টোর থেকে স্থায়ীভাবে ডিলিট করতে চান? এই অ্যাকশনটি রিভার্ট করা যাবে না।"
+        title="Confirm Product Deletion"
+        message="Are you sure you want to delete this product from the store permanently? This action cannot be undone."
         onConfirm={handleDeleteConfirm}
         onCancel={() => setDeleteId(null)}
       />

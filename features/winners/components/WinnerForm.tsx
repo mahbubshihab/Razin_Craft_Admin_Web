@@ -56,11 +56,11 @@ export const WinnerForm: React.FC<WinnerFormProps> = ({ onSubmit, initialData, o
   return (
     <form onSubmit={handleSubmit} className="bg-[#121216] border border-[#22222a] p-6 rounded-xl space-y-4 max-w-xl">
       <h3 className="text-lg font-bold text-gray-100 border-b border-[#22222a] pb-2">
-        {initialData ? 'বিজয়ী তথ্য সংশোধন' : 'নতুন বিজয়ী যোগ করুন'}
+        {initialData ? 'Edit Winner Details' : 'Add New Winner'}
       </h3>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">বিজয়ীর নাম</label>
+        <label className="text-gray-400 text-xs font-semibold">Winner Name</label>
         <input
           type="text"
           name="name"
@@ -73,7 +73,7 @@ export const WinnerForm: React.FC<WinnerFormProps> = ({ onSubmit, initialData, o
       </div>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">ইভেন্টের নাম</label>
+        <label className="text-gray-400 text-xs font-semibold">Event Name</label>
         <input
           type="text"
           name="eventName"
@@ -86,7 +86,7 @@ export const WinnerForm: React.FC<WinnerFormProps> = ({ onSubmit, initialData, o
       </div>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">পুরস্কার</label>
+        <label className="text-gray-400 text-xs font-semibold">Prize</label>
         <input
           type="text"
           name="prize"
@@ -99,7 +99,7 @@ export const WinnerForm: React.FC<WinnerFormProps> = ({ onSubmit, initialData, o
       </div>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">ঘোষণার তারিখ</label>
+        <label className="text-gray-400 text-xs font-semibold">Announcement Date</label>
         <input
           type="date"
           name="announcedAt"
@@ -116,14 +116,14 @@ export const WinnerForm: React.FC<WinnerFormProps> = ({ onSubmit, initialData, o
           onClick={onCancel}
           className="bg-transparent hover:bg-gray-800 text-gray-400 hover:text-white px-4 py-2 border border-[#22222a] rounded-lg text-xs font-bold uppercase transition-colors"
         >
-          বাতিল
+          Cancel
         </button>
         <button
           type="submit"
           disabled={submitting}
           className="bg-[#ff003c] hover:bg-[#cc0030] text-white px-5 py-2 rounded-lg text-xs font-bold uppercase transition-all duration-300 disabled:opacity-50"
         >
-          {submitting ? 'সংরক্ষণ করা হচ্ছে...' : 'সংরক্ষণ করুন'}
+          {submitting ? 'Saving...' : 'Save Winner'}
         </button>
       </div>
     </form>

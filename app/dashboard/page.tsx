@@ -51,17 +51,17 @@ export default function DashboardOverviewPage() {
   if (loading) return <LoadingSpinner />;
 
   const statCards = [
-    { title: '🎥 মোট ভিডিও', count: stats.videos, color: 'text-red-500', bg: 'bg-red-500/10 border-red-500/20' },
-    { title: '🛒 স্টোর প্রোডাক্টস', count: stats.products, color: 'text-blue-500', bg: 'bg-blue-500/10 border-blue-500/20' },
-    { title: '📝 মোট রেজিস্ট্রেশন', count: stats.registrations, color: 'text-yellow-500', bg: 'bg-yellow-500/10 border-yellow-500/20' },
-    { title: '🏆 মোট বিজয়ী', count: stats.winners, color: 'text-green-500', bg: 'bg-green-500/10 border-green-500/20' },
+    { title: '🎥 Total Videos', count: stats.videos, color: 'text-red-500', bg: 'bg-red-500/10 border-red-500/20' },
+    { title: '🛒 Store Products', count: stats.products, color: 'text-blue-500', bg: 'bg-blue-500/10 border-blue-500/20' },
+    { title: '📝 Total Registrations', count: stats.registrations, color: 'text-yellow-500', bg: 'bg-yellow-500/10 border-yellow-500/20' },
+    { title: '🏆 Total Winners', count: stats.winners, color: 'text-green-500', bg: 'bg-green-500/10 border-green-500/20' },
   ];
 
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-extrabold text-white">ড্যাশবোর্ড সারসংক্ষেপ</h1>
-        <p className="text-gray-400 text-sm mt-1">RazinCraft সাইটের রিয়েল-টাইম পরিসংখ্যান এবং ডাটাবেস রেকর্ডস।</p>
+        <h1 className="text-3xl font-extrabold text-white">Dashboard Overview</h1>
+        <p className="text-gray-400 text-sm mt-1">Real-time statistics and database records of your RazinCraft website.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -77,9 +77,9 @@ export default function DashboardOverviewPage() {
       </div>
 
       <div className="bg-[#121216] border border-[#22222a] p-6 rounded-xl space-y-4">
-        <h3 className="text-lg font-bold text-gray-200">এডমিন কুইক গাইড</h3>
+        <h3 className="text-lg font-bold text-gray-200">Admin Quick Guide</h3>
         <p className="text-gray-400 text-sm leading-relaxed">
-          বাম পাশের নেভিগেশন মেনু ব্যবহার করে নির্দিষ্ট সেকশন ম্যানেজ করুন। যেকোনো তথ্য যোগ, সংশোধন বা ডিলিট করার সাথে সাথে ইউজার সাইটে আপডেট হয়ে যাবে। কোনো রিস্টার্ট বা রি-ডেপ্লয়মেন্ট করার প্রয়োজন নেই।
+          Use the left-hand navigation sidebar to manage specific sections of your website. Any added, modified, or deleted data will reflect immediately on the user site without requiring a server reboot or redeployment.
         </p>
       </div>
     </div>

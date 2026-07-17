@@ -58,11 +58,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({ onSubmit, initialData,
   return (
     <form onSubmit={handleSubmit} className="bg-[#121216] border border-[#22222a] p-6 rounded-xl space-y-4 max-w-xl">
       <h3 className="text-lg font-bold text-gray-100 border-b border-[#22222a] pb-2">
-        {initialData ? 'প্রোডাক্ট তথ্য সংশোধন' : 'নতুন প্রোডাক্ট যোগ করুন'}
+        {initialData ? 'Edit Product Details' : 'Add New Product'}
       </h3>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">প্রোডাক্ট নাম</label>
+        <label className="text-gray-400 text-xs font-semibold">Product Name</label>
         <input
           type="text"
           name="name"
@@ -75,26 +75,26 @@ export const ProductForm: React.FC<ProductFormProps> = ({ onSubmit, initialData,
       </div>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">মূল্য (Price)</label>
+        <label className="text-gray-400 text-xs font-semibold">Price</label>
         <input
           type="text"
           name="price"
           required
           value={formData.price}
           onChange={handleChange}
-          placeholder="e.g. ৳ ১,৫০০"
+          placeholder="e.g. ৳ 1,500"
           className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm"
         />
       </div>
 
       <div className="flex flex-col space-y-1.5">
-        <label className="text-gray-400 text-xs font-semibold">ডেসক্রিপশন / বিবরণ</label>
+        <label className="text-gray-400 text-xs font-semibold">Description</label>
         <textarea
           name="description"
           rows={3}
           value={formData.description}
           onChange={handleChange}
-          placeholder="প্রোডাক্টের বিবরণ লিখুন..."
+          placeholder="Write product details..."
           className="bg-[#08080a] border border-[#22222a] focus:border-[#ff003c] text-white px-4 py-2.5 rounded-lg outline-none text-sm resize-none"
         />
       </div>
@@ -109,7 +109,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ onSubmit, initialData,
           className="w-4 h-4 rounded text-[#ff003c] focus:ring-[#ff003c] bg-[#08080a] border-[#22222a]"
         />
         <label htmlFor="isActive" className="text-gray-300 text-sm font-semibold select-none cursor-pointer">
-          স্টোরে লাইভ দেখাবে (Active)
+          Visible Live in Store (Active)
         </label>
       </div>
 
@@ -119,14 +119,14 @@ export const ProductForm: React.FC<ProductFormProps> = ({ onSubmit, initialData,
           onClick={onCancel}
           className="bg-transparent hover:bg-gray-800 text-gray-400 hover:text-white px-4 py-2 border border-[#22222a] rounded-lg text-xs font-bold uppercase transition-colors"
         >
-          বাতিল
+          Cancel
         </button>
         <button
           type="submit"
           disabled={submitting}
           className="bg-[#ff003c] hover:bg-[#cc0030] text-white px-5 py-2 rounded-lg text-xs font-bold uppercase transition-all duration-300 disabled:opacity-50"
         >
-          {submitting ? 'সংরক্ষণ করা হচ্ছে...' : 'সংরক্ষণ করুন'}
+          {submitting ? 'Saving...' : 'Save Product'}
         </button>
       </div>
     </form>

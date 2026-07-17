@@ -28,8 +28,8 @@ export default function AdminRegistrationsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-extrabold text-white">📝 ইভেন্ট রেজিস্ট্রেশন তালিকা</h1>
-        <p className="text-gray-400 text-sm mt-1">ইউজারদের সাবমিট করা গিভঅ্যাওয়ে বা ইভেন্ট রেজিস্ট্রেশন ডেটা ব্রাউজ ও ফিল্টার করুন।</p>
+        <h1 className="text-3xl font-extrabold text-white">📝 Event Registrations List</h1>
+        <p className="text-gray-400 text-sm mt-1">Browse and filter registration records submitted by users for giveaways and gaming events.</p>
       </div>
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -39,7 +39,7 @@ export default function AdminRegistrationsPage() {
           onEventChange={setSelectedEvent}
         />
         <div className="text-sm text-gray-500 font-semibold">
-          মোট রেজিস্ট্রেশন সংখ্যা: <span className="text-white text-base font-bold font-heading">{filteredRegistrations.length}</span> টি
+          Total Registrations: <span className="text-white text-base font-bold font-heading">{filteredRegistrations.length}</span>
         </div>
       </div>
 
@@ -56,8 +56,8 @@ export default function AdminRegistrationsPage() {
 
       <ConfirmModal
         isOpen={deleteId !== null}
-        title="রেজিস্ট্রেশন ডিলিট কনফার্মেশন"
-        message="আপনি কি নিশ্চিত যে এই আবেদনকারীর রেজিস্ট্রেশন ডেটাটি স্থায়ীভাবে ডিলিট করতে চান? এই অ্যাকশনটি রিভার্ট করা যাবে না।"
+        title="Confirm Registration Deletion"
+        message="Are you sure you want to permanently delete this applicant's registration data? This action cannot be undone."
         onConfirm={handleDeleteConfirm}
         onCancel={() => setDeleteId(null)}
       />

@@ -45,8 +45,8 @@ export default function AdminWinnersPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-white">🏆 বিজয়ীদের তালিকা ম্যানেজমেন্ট</h1>
-          <p className="text-gray-400 text-sm mt-1">গিভঅ্যাওয়ে এবং প্রতিযোগিতায় বিজয়ী ইউজারদের তালিকা কন্ট্রোল করুন।</p>
+          <h1 className="text-3xl font-extrabold text-white">🏆 Winners Management</h1>
+          <p className="text-gray-400 text-sm mt-1">Manage and announce winners for various giveaways and gaming events.</p>
         </div>
 
         {!formOpen && (
@@ -57,7 +57,7 @@ export default function AdminWinnersPage() {
             }}
             className="bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-6 py-2.5 rounded-lg text-sm transition-all duration-300 shadow-[0_0_15px_rgba(255,0,60,0.2)]"
           >
-            নতুন বিজয়ী যোগ করুন
+            Add New Winner
           </button>
         )}
       </div>
@@ -89,8 +89,8 @@ export default function AdminWinnersPage() {
 
       <ConfirmModal
         isOpen={deleteId !== null}
-        title="বিজয়ী ডিলিট কনফার্মেশন"
-        message="আপনি কি নিশ্চিত যে এই বিজয়ীর রেকর্ডটি তালিকা থেকে ডিলিট করতে চান? এই অ্যাকশনটি রিভার্ট করা যাবে না।"
+        title="Confirm Winner Deletion"
+        message="Are you sure you want to delete this winner's record? This action cannot be undone."
         onConfirm={handleDeleteConfirm}
         onCancel={() => setDeleteId(null)}
       />

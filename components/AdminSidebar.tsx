@@ -11,17 +11,17 @@ export const AdminSidebar: React.FC = () => {
   const router = useRouter();
 
   const menuItems = [
-    { label: '📊 ড্যাশবোর্ড', path: '/dashboard/' },
-    { label: '🎥 ভিডিও ম্যানেজমেন্ট', path: '/dashboard/videos/' },
-    { label: '🛒 স্টোর প্রোডাক্টস', path: '/dashboard/products/' },
-    { label: '📝 রেজিস্ট্রেশন তালিকা', path: '/dashboard/registrations/' },
-    { label: '🏆 বিজয়ীদের তালিকা', path: '/dashboard/winners/' },
-    { label: '⚙ সাইট সেটিংস', path: '/dashboard/settings/' },
+    { label: '📊 Dashboard', path: '/dashboard/' },
+    { label: '🎥 Videos', path: '/dashboard/videos/' },
+    { label: '🛒 Store Products', path: '/dashboard/products/' },
+    { label: '📝 Registrations', path: '/dashboard/registrations/' },
+    { label: '🏆 Winners', path: '/dashboard/winners/' },
+    { label: '⚙ Settings', path: '/dashboard/settings/' },
   ];
 
   const handleLogout = async () => {
     try {
-      if (confirm('আপনি কি লগআউট করতে চান?')) {
+      if (confirm('Are you sure you want to log out?')) {
         await signOut(auth);
         router.replace('/');
       }
@@ -50,7 +50,7 @@ export const AdminSidebar: React.FC = () => {
                 href={item.path}
                 className={`block font-semibold py-3 px-4 rounded-xl transition-all duration-300 ${
                   isActive
-                    ? 'bg-[#ff003c] text-white shadow-[0_0_15px_rgba(255,0,60,0.2)]'
+                     ? 'bg-[#ff003c] text-white shadow-[0_0_15px_rgba(255,0,60,0.2)]'
                     : 'hover:bg-[#16161c] hover:text-white'
                 }`}
               >
@@ -67,7 +67,7 @@ export const AdminSidebar: React.FC = () => {
           onClick={handleLogout}
           className="w-full bg-[#1c1c24] hover:bg-[#ff003c] hover:text-white border border-[#2d2d3d] hover:border-transparent text-gray-300 py-3 rounded-xl font-bold text-sm tracking-wider uppercase transition-all duration-300"
         >
-          লগআউট করুন
+          Log Out
         </button>
       </div>
     </aside>
