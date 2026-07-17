@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { SiteSettings } from '../types';
 import { uploadFileWithProgress } from '../../../lib/supabaseClient';
+import { ConfirmModal } from '../../../components';
 
 interface BannerManagerProps {
   settings: SiteSettings | null;
@@ -16,6 +17,8 @@ export const BannerManager: React.FC<BannerManagerProps> = ({
   submitting,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [bannerToDelete, setBannerToDelete] = useState<string | null>(null);
   const [localUploading, setLocalUploading] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -136,20 +139,22 @@ export const BannerManager: React.FC<BannerManagerProps> = ({
     }
   };
 
-  const handleDeleteBanner = async (urlToDelete: string) => {
-    if (!settings) return;
+  const triggerDeleteBanner = (url: string) => {
+    setBannerToDelete(url);
+    setIsDeleteModalOpen(true);
+  };
 
-    if (!confirm('আপনি কি নিশ্চিত যে আপনি এই ব্যানারটি মুছে ফেলতে চান?')) {
-      return;
-    }
+  const handleDeleteConfirm = async () => {
+    if (!settings || !bannerToDelete) return;
 
+    setIsDeleteModalOpen(false);
     setLocalUploading(true);
     try {
       const existingUrls = settings.bannerUrls || [];
-      const updatedUrls = existingUrls.filter(u => u !== urlToDelete);
+      const updatedUrls = existingUrls.filter(u => u !== bannerToDelete);
       
       // If deleted banner was the fallback, set another active banner as fallback, if any
-      const newFallback = settings.bannerUrl === urlToDelete ? (updatedUrls[0] || '') : settings.bannerUrl;
+      const newFallback = settings.bannerUrl === bannerToDelete ? (updatedUrls[0] || '') : settings.bannerUrl;
 
       await onSave({
         ...settings,
@@ -164,6 +169,7 @@ export const BannerManager: React.FC<BannerManagerProps> = ({
       setError(`ব্যানার ডিলিট করতে সমস্যা হয়েছে: ${err.message || ''}`);
     } finally {
       setLocalUploading(false);
+      setBannerToDelete(null);
     }
   };
 
@@ -249,7 +255,7 @@ export const BannerManager: React.FC<BannerManagerProps> = ({
                 <div className="px-4 pb-4 flex items-center justify-between">
                   <span className="text-[10px] text-gray-500 font-sans font-semibold truncate max-w-[150px]">{url}</span>
                   <button
-                    onClick={() => handleDeleteBanner(url)}
+                    onClick={() => triggerDeleteBanner(url)}
                     disabled={isWorking}
                     className="text-red-500 hover:text-red-400 text-xs font-bold uppercase cursor-pointer disabled:opacity-50"
                   >
@@ -393,6 +399,14 @@ export const BannerManager: React.FC<BannerManagerProps> = ({
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={isDeleteModalOpen}
+        title="Confirm Banner Deletion"
+        message="আপনি কি নিশ্চিত যে আপনি এই ব্যানারটি মুছে ফেলতে চান?"
+        onConfirm={handleDeleteConfirm}
+        onCancel={() => setIsDeleteModalOpen(false)}
+      />
     </div>
   );
 };
