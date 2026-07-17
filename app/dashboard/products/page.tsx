@@ -7,7 +7,7 @@ import { LoadingSpinner, ConfirmModal } from '../../../components';
 import { Product } from '../../../features/products/types';
 
 export default function AdminProductsPage() {
-  const { products, loading, createProduct, editProduct, removeProduct } = useProductAdmin();
+  const { products, loading, loadingMore, hasMore, loadMore, createProduct, editProduct, removeProduct } = useProductAdmin();
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -79,13 +79,26 @@ export default function AdminProductsPage() {
       {loading ? (
         <LoadingSpinner />
       ) : (
-        <div className="pt-2">
+        <div className="space-y-6 pt-2">
           <ProductTable
             products={products}
             onEdit={handleEditClick}
             onDelete={(id) => setDeleteId(id)}
             onToggleActive={handleToggleActive}
           />
+          
+          {/* Pagination Controls */}
+          {hasMore && (
+            <div className="flex justify-center pt-4">
+              <button
+                onClick={loadMore}
+                disabled={loadingMore}
+                className="bg-[#121216] border border-[#22222a] hover:border-[#ff003c]/40 hover:bg-[#ff003c]/5 text-white font-extrabold px-8 py-3 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 disabled:opacity-40 shadow-lg cursor-pointer"
+              >
+                {loadingMore ? 'Loading More...' : 'Load More Products'}
+              </button>
+            </div>
+          )}
         </div>
       )}
 

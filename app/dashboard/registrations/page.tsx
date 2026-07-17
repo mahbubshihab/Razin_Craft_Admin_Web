@@ -6,17 +6,9 @@ import { RegistrationTable, RegistrationFilter } from '../../../features/registr
 import { LoadingSpinner, ConfirmModal } from '../../../components';
 
 export default function AdminRegistrationsPage() {
-  const { registrations, loading, removeRegistration } = useRegistrationAdmin();
   const [selectedEvent, setSelectedEvent] = useState<string>('');
+  const { registrations, loading, loadingMore, hasMore, loadMore, events, removeRegistration } = useRegistrationAdmin(selectedEvent);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-
-  // Extract unique events for the filter dropdown
-  const events = Array.from(new Set(registrations.map((r) => r.eventName).filter(Boolean)));
-
-  // Filtered registrations
-  const filteredRegistrations = selectedEvent
-    ? registrations.filter((r) => r.eventName === selectedEvent)
-    : registrations;
 
   const handleDeleteConfirm = async () => {
     if (deleteId) {
@@ -35,18 +27,31 @@ export default function AdminRegistrationsPage() {
           onEventChange={setSelectedEvent}
         />
         <div className="text-sm text-gray-500 font-semibold">
-          Total Registrations: <span className="text-white text-base font-bold font-heading">{filteredRegistrations.length}</span>
+          Loaded Items: <span className="text-white text-base font-bold font-heading">{registrations.length}</span>
         </div>
       </div>
 
       {loading ? (
         <LoadingSpinner />
       ) : (
-        <div className="pt-2">
+        <div className="space-y-6 pt-2">
           <RegistrationTable
-            registrations={filteredRegistrations}
+            registrations={registrations}
             onDelete={(id) => setDeleteId(id)}
           />
+
+          {/* Pagination Controls */}
+          {hasMore && (
+            <div className="flex justify-center pt-4">
+              <button
+                onClick={loadMore}
+                disabled={loadingMore}
+                className="bg-[#121216] border border-[#22222a] hover:border-[#ff003c]/40 hover:bg-[#ff003c]/5 text-white font-extrabold px-8 py-3 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 disabled:opacity-40 shadow-lg cursor-pointer"
+              >
+                {loadingMore ? 'Loading More...' : 'Load More Registrations'}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -55,7 +60,7 @@ export default function AdminRegistrationsPage() {
         title="Confirm Registration Deletion"
         message="Are you sure you want to permanently delete this applicant's registration data? This action cannot be undone."
         onConfirm={handleDeleteConfirm}
-        onCancel={() => setDeleteId(null)}
+        onCancel={() => deleteId !== null && setDeleteId(null)}
       />
     </div>
   );

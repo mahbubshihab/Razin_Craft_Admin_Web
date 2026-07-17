@@ -1,4 +1,4 @@
-import { collection, query, orderBy, getDocs, addDoc, doc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, orderBy, limit, startAfter, getDocs, addDoc, doc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../../lib/firebaseClient';
 import { Product } from '../types';
 
@@ -12,6 +12,25 @@ export const getProducts = async (): Promise<Product[]> => {
   } catch (error) {
     console.error('Error fetching products:', error);
     return [];
+  }
+};
+
+export const getProductsPaginated = async (
+  pageSize: number,
+  lastVisible: any = null
+): Promise<{ products: Product[]; lastVisible: any }> => {
+  try {
+    let q = query(colRef, orderBy('createdAt', 'desc'), limit(pageSize));
+    if (lastVisible) {
+      q = query(colRef, orderBy('createdAt', 'desc'), startAfter(lastVisible), limit(pageSize));
+    }
+    const snap = await getDocs(q);
+    const products = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
+    const lastDoc = snap.docs[snap.docs.length - 1] || null;
+    return { products, lastVisible: lastDoc };
+  } catch (error) {
+    console.error('Error fetching paginated products:', error);
+    return { products: [], lastVisible: null };
   }
 };
 
