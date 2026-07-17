@@ -45,8 +45,8 @@ export default function DashboardLayout({
         {/* Main Content & Top AppBar Wrapper */}
         <div className="flex-grow flex flex-col max-h-screen overflow-hidden">
           
-          {/* UNIVERSAL STICKY TOP APPBAR */}
-          <header className="h-20 border-b border-[#22222a] bg-[#111115]/95 backdrop-blur-md flex items-center justify-between px-4 sm:px-6 md:px-10 sticky top-0 z-40">
+          {/* UNIVERSAL STICKY TOP APPBAR (Added flex-shrink-0 to guarantee consistent height) */}
+          <header className="h-20 flex-shrink-0 border-b border-[#22222a] bg-[#111115]/95 backdrop-blur-md flex items-center justify-between px-4 sm:px-6 md:px-10 sticky top-0 z-40">
             
             {/* Dynamic Universal Short Page Title */}
             <div className="flex items-center space-x-2.5">

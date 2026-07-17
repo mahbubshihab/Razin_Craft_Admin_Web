@@ -40,15 +40,15 @@ export default function AdminVideosPage() {
   const shortsCount = videos.filter((v) => v.type === 'short').length;
 
   return (
-    <div className="space-y-8">
-      {/* Top action row (Only sync button, header moved to AppBar) */}
+    <div className="space-y-6 sm:space-y-8">
+      {/* Top action row */}
       <div className="flex justify-end items-center">
         <button
           onClick={handleSync}
           disabled={syncing}
-          className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] cursor-pointer"
+          className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] cursor-pointer"
         >
-          {syncing ? 'Syncing YouTube...' : '🔄 Sync YouTube Channel'}
+          {syncing ? 'Syncing...' : '🔄 Sync YouTube Channel'}
         </button>
       </div>
 
@@ -59,19 +59,19 @@ export default function AdminVideosPage() {
         </div>
       )}
 
-      {/* Stats Counter Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="bg-[#121216] border border-[#22222a] p-6 rounded-2xl">
-          <span className="text-gray-500 text-xs font-black uppercase tracking-wider block">Total Videos</span>
-          <span className="text-white text-3xl font-black font-heading mt-1 block">{totalVideos}</span>
+      {/* Stats Counter Bar - Optimized to be 100% on a single row with 3 columns even on smallest mobile screens */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-6">
+        <div className="bg-[#121216] border border-[#22222a] p-3 sm:p-6 rounded-xl sm:rounded-2xl">
+          <span className="text-gray-500 text-[9px] sm:text-xs font-black uppercase tracking-wider block truncate">Total Videos</span>
+          <span className="text-white text-xl sm:text-3xl font-black font-heading mt-1 block">{totalVideos}</span>
         </div>
-        <div className="bg-[#121216] border border-[#22222a] p-6 rounded-2xl">
-          <span className="text-gray-500 text-xs font-black uppercase tracking-wider block">YouTube Long Videos</span>
-          <span className="text-blue-400 text-3xl font-black font-heading mt-1 block">{longVideosCount}</span>
+        <div className="bg-[#121216] border border-[#22222a] p-3 sm:p-6 rounded-xl sm:rounded-2xl">
+          <span className="text-gray-500 text-[9px] sm:text-xs font-black uppercase tracking-wider block truncate">Long Videos</span>
+          <span className="text-blue-400 text-xl sm:text-3xl font-black font-heading mt-1 block">{longVideosCount}</span>
         </div>
-        <div className="bg-[#121216] border border-[#22222a] p-6 rounded-2xl">
-          <span className="text-gray-500 text-xs font-black uppercase tracking-wider block">YouTube Shorts</span>
-          <span className="text-[#ff003c] text-3xl font-black font-heading mt-1 block">{shortsCount}</span>
+        <div className="bg-[#121216] border border-[#22222a] p-3 sm:p-6 rounded-xl sm:rounded-2xl">
+          <span className="text-gray-500 text-[9px] sm:text-xs font-black uppercase tracking-wider block truncate">Shorts</span>
+          <span className="text-[#ff003c] text-xl sm:text-3xl font-black font-heading mt-1 block">{shortsCount}</span>
         </div>
       </div>
 
