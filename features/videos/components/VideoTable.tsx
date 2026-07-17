@@ -8,54 +8,45 @@ interface VideoTableProps {
   onDelete: (id: string) => void;
 }
 
-export const VideoTable: React.FC<VideoTableProps> = ({ videos, onEdit, onDelete }) => {
+export const VideoTable: React.FC<VideoTableProps> = ({ videos, onDelete }) => {
   if (videos.length === 0) {
     return (
       <div className="text-center py-12 bg-[#121216] border border-[#22222a] rounded-xl text-gray-400 font-semibold">
-        কোনো ভিডিও ডাটাবেসে পাওয়া যায়নি।
+        No videos found. Use the sync button above to import your uploads.
       </div>
     );
   }
 
   return (
-    <DataTable headers={['ভিডিও টাইটেল', 'ভিডিও টাইপ', 'পপুলার সেকশন', 'ইউটিউব লিঙ্ক', 'অ্যাকশন']}>
+    <DataTable headers={['Video Title', 'Type', 'YouTube URL', 'Action']}>
       {videos.map((video) => (
         <tr key={video.id} className="hover:bg-white/5 transition-colors">
-          <td className="py-4 px-6 font-semibold text-gray-100">{video.title}</td>
+          <td className="py-4 px-6 font-semibold text-gray-100 max-w-md truncate">{video.title}</td>
           <td className="py-4 px-6">
-            <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold font-heading uppercase ${
-              video.type === 'long' ? 'bg-red-500/10 text-red-500' : 'bg-green-500/10 text-green-500'
+            <span className={`inline-block px-2.5 py-0.5 border rounded-full text-xs font-bold font-heading uppercase tracking-wide ${
+              video.type === 'short' 
+                ? 'bg-red-500/10 text-red-500 border-red-500/20' 
+                : 'bg-blue-500/10 text-blue-500 border-blue-500/20'
             }`}>
-              {video.type === 'long' ? 'LONG' : 'SHORT'}
+              {video.type}
             </span>
           </td>
-          <td className="py-4 px-6">
-            <span className={`text-xs font-semibold ${video.isPopular ? 'text-green-400' : 'text-gray-500'}`}>
-              {video.isPopular ? 'হ্যাঁ' : 'না'}
-            </span>
-          </td>
-          <td className="py-4 px-6">
-            <a
-              href={video.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-400 hover:text-blue-300 transition-colors text-xs font-mono break-all"
+          <td className="py-4 px-6 font-mono text-xs">
+            <a 
+              href={video.url} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-[#ff003c] hover:underline"
             >
-              {video.url}
+              Open Link
             </a>
           </td>
-          <td className="py-4 px-6 space-x-3 whitespace-nowrap">
-            <button
-              onClick={() => onEdit(video)}
-              className="text-xs bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg transition-colors"
-            >
-              সংশোধন
-            </button>
+          <td className="py-4 px-6">
             <button
               onClick={() => onDelete(video.id)}
               className="text-xs bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-3 py-1.5 rounded-lg transition-colors"
             >
-              ডিলিট
+              Delete
             </button>
           </td>
         </tr>
