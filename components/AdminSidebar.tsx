@@ -2,15 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { signOut } from 'firebase/auth';
-import { auth } from '../lib/firebaseClient';
+import { usePathname } from 'next/navigation';
 
 export const AdminSidebar: React.FC = () => {
   const pathname = usePathname();
-  const router = useRouter();
 
-  // Menu items config (No Dashboard Link, starts with videos)
   const menuItems = [
     { 
       label: 'Videos', 
@@ -60,20 +56,9 @@ export const AdminSidebar: React.FC = () => {
     },
   ];
 
-  const handleLogout = async () => {
-    try {
-      if (confirm('Are you sure you want to log out?')) {
-        await signOut(auth);
-        router.replace('/');
-      }
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
-  };
-
   return (
     <>
-      {/* 1. DESKTOP VIEW SIDEBAR (Visible on md and larger) */}
+      {/* 1. DESKTOP VIEW SIDEBAR */}
       <aside className="hidden md:flex w-64 bg-[#111115] border-r border-[#22222a] flex-col justify-between min-h-screen text-gray-300">
         <div className="p-6 space-y-8">
           <div className="flex items-center space-x-2">
@@ -102,21 +87,9 @@ export const AdminSidebar: React.FC = () => {
             })}
           </nav>
         </div>
-
-        <div className="p-6 border-t border-[#22222a]">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center space-x-2 bg-[#1c1c24] hover:bg-[#ff003c] hover:text-white border border-[#2d2d3d] hover:border-transparent text-gray-300 py-3 rounded-xl font-bold text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            <span>Log Out</span>
-          </button>
-        </div>
       </aside>
 
-      {/* 2. MOBILE VIEW BOTTOM NAV (Visible on small screens, fixed to bottom, icons only) */}
+      {/* 2. MOBILE VIEW BOTTOM NAV (No label, icons only) */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#111115] border-t border-[#22222a] flex items-center justify-around z-50 px-4 py-2 text-gray-400">
         {menuItems.map((item) => {
           const isActive = pathname.startsWith(item.path);
@@ -134,14 +107,6 @@ export const AdminSidebar: React.FC = () => {
             </Link>
           );
         })}
-        <button
-          onClick={handleLogout}
-          className="p-2 rounded-xl text-gray-400 hover:bg-[#ff003c]/20 hover:text-[#ff003c] transition-all duration-300 cursor-pointer"
-        >
-          <svg className="w-5.5 h-5.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-        </button>
       </nav>
     </>
   );
