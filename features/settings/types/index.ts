@@ -1,12 +1,29 @@
 export interface SiteSettings {
-  whatsappNumber: string;
   siteTitle: string;
   aboutText: string;
   contactEmail: string;
-  discordLink: string;
-  youtubeChannelUrl: string;
   privacyPolicy: string;
   termsConditions: string;
-  youtubeApiKey?: string;
-  youtubeChannelId?: string;
+  
+  // Social Media Links & Active Toggles
+  whatsappNumber: string;
+  whatsappActive: boolean;
+  
+  discordLink: string;
+  discordActive: boolean;
+  
+  youtubeChannelUrl: string;
+  youtubeActive: boolean;
+  
+  facebookLink: string;
+  facebookActive: boolean;
+  
+  tiktokLink: string;
+  tiktokActive: boolean;
+  
+  instagramLink: string;
+  instagramActive: boolean;
+  
+  twitterLink: string;
+  twitterActive: boolean;
 }
