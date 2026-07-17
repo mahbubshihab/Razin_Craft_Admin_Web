@@ -35,18 +35,18 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#050508] px-4 relative overflow-hidden">
-      {/* 1. Moving Aurora Tech Grids */}
-      <div className="absolute inset-0 tech-grid opacity-60 z-0"></div>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#030305] px-4 relative overflow-hidden">
+      {/* 1. Moving Cyber Tech Grid */}
+      <div className="absolute inset-0 tech-grid opacity-80 z-0"></div>
 
-      {/* 2. High-Level Premium Animated Glow Spheres */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#ff003c] opacity-[0.07] blur-[150px] animate-float-1 z-0"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#ff003c] opacity-[0.05] blur-[180px] animate-float-2 z-0"></div>
+      {/* 2. Color-shifting Glowing Spheres */}
+      <div className="absolute top-[-15%] left-[-15%] w-[60vw] h-[60vw] rounded-full blur-[140px] animate-float-1 z-0"></div>
+      <div className="absolute bottom-[-15%] right-[-15%] w-[60vw] h-[60vw] rounded-full blur-[160px] animate-float-2 z-0"></div>
 
-      {/* 3. Futuristic Scanline Overlay effect */}
-      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[size:100%_4px,6px_100%] z-10 opacity-20"></div>
+      {/* 3. Cyber Overlay CRT Scanline Effect */}
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.15)_50%)] bg-[size:100%_4px] z-10 opacity-30"></div>
 
-      {/* Login Card */}
+      {/* Login Card wrapper */}
       <div className="relative z-20 transition-all duration-700 animate-fade-in">
         <LoginForm />
       </div>
