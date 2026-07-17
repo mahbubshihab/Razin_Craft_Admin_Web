@@ -49,29 +49,30 @@ export default function AdminWinnersPage() {
           <p className="text-gray-400 text-sm mt-1">Manage and announce winners for various giveaways and gaming events.</p>
         </div>
 
-        {!formOpen && (
-          <button
-            onClick={() => {
-              setEditingWinner(null);
-              setFormOpen(true);
-            }}
-            className="bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-6 py-2.5 rounded-lg text-sm transition-all duration-300 shadow-[0_0_15px_rgba(255,0,60,0.2)]"
-          >
-            Add New Winner
-          </button>
-        )}
+        <button
+          onClick={() => {
+            setEditingWinner(null);
+            setFormOpen(true);
+          }}
+          className="bg-[#ff003c] hover:bg-[#cc0030] text-white font-bold px-6 py-2.5 rounded-lg text-sm transition-all duration-300 shadow-[0_0_15px_rgba(255,0,60,0.2)] cursor-pointer"
+        >
+          Add New Winner
+        </button>
       </div>
 
+      {/* Overlay Modal for Adding/Editing Winners */}
       {formOpen && (
-        <div className="bg-[#121216]/50 p-1 border border-[#22222a] rounded-xl">
-          <WinnerForm
-            onSubmit={handleCreateOrUpdate}
-            initialData={editingWinner}
-            onCancel={() => {
-              setFormOpen(false);
-              setEditingWinner(null);
-            }}
-          />
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-md flex items-center justify-center z-50 p-4 overflow-y-auto">
+          <div className="relative w-full max-w-xl animate-fade-in my-8">
+            <WinnerForm
+              onSubmit={handleCreateOrUpdate}
+              initialData={editingWinner}
+              onCancel={() => {
+                setFormOpen(false);
+                setEditingWinner(null);
+              }}
+            />
+          </div>
         </div>
       )}
 
