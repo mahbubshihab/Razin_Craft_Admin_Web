@@ -43,12 +43,8 @@ export default function AdminWinnersPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-white">🏆 Winners Management</h1>
-          <p className="text-gray-400 text-sm mt-1">Manage and announce winners for various giveaways and gaming events.</p>
-        </div>
-
+      {/* Top action row (Only Add button, header moved to AppBar) */}
+      <div className="flex justify-end items-center">
         <button
           onClick={() => {
             setEditingWinner(null);

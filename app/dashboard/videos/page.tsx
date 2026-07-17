@@ -5,7 +5,6 @@ import { useVideoAdmin } from '../../../features/videos/hooks/useVideoAdmin';
 import { VideoTable } from '../../../features/videos/components';
 import { syncYouTubeVideos } from '../../../features/videos/services/videoSyncService';
 import { LoadingSpinner, ConfirmModal } from '../../../components';
-import { Video } from '../../../features/videos/types';
 
 export default function AdminVideosPage() {
   const { videos, loading, removeVideo, refresh } = useVideoAdmin();
@@ -42,16 +41,12 @@ export default function AdminVideosPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-white">🎥 YouTube Videos Management</h1>
-          <p className="text-gray-400 text-sm mt-1">Sync your YouTube uploads automatically and manage them below.</p>
-        </div>
-
+      {/* Top action row (Only sync button, header moved to AppBar) */}
+      <div className="flex justify-end items-center">
         <button
           onClick={handleSync}
           disabled={syncing}
-          className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+          className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] cursor-pointer"
         >
           {syncing ? 'Syncing YouTube...' : '🔄 Sync YouTube Channel'}
         </button>
@@ -87,7 +82,7 @@ export default function AdminVideosPage() {
         <div className="pt-2">
           <VideoTable
             videos={videos}
-            onEdit={() => {}} // No editing required
+            onEdit={() => {}}
             onDelete={(id) => setDeleteId(id)}
           />
         </div>

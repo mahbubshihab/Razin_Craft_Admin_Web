@@ -47,12 +47,8 @@ export default function AdminProductsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-white">🛒 Store Products Management</h1>
-          <p className="text-gray-400 text-sm mt-1">Create, edit, toggle active status, and set prices for Minecraft caps and accounts.</p>
-        </div>
-
+      {/* Top action row (Only Add button, header moved to AppBar) */}
+      <div className="flex justify-end items-center">
         <button
           onClick={() => {
             setEditingProduct(null);

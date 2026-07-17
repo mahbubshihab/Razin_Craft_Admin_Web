@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../lib/firebaseClient';
 import AuthGuard from '../../components/AuthGuard';
@@ -13,6 +13,17 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
+
+  // Get active short title based on path
+  const getPageTitle = () => {
+    if (pathname.includes('/videos')) return 'Videos';
+    if (pathname.includes('/products')) return 'Store';
+    if (pathname.includes('/registrations')) return 'Registrations';
+    if (pathname.includes('/winners')) return 'Winners';
+    if (pathname.includes('/settings')) return 'Settings';
+    return 'Console';
+  };
 
   const handleLogout = async () => {
     try {
@@ -34,24 +45,21 @@ export default function DashboardLayout({
         {/* Main Content & Top AppBar Wrapper */}
         <div className="flex-grow flex flex-col max-h-screen overflow-hidden">
           
-          {/* STICKY TOP APPBAR */}
-          <header className="h-16 border-b border-[#22222a] bg-[#111115]/80 backdrop-blur-md flex items-center justify-between px-6 md:px-8 sticky top-0 z-40">
-            {/* Brand visible only on Mobile Header */}
-            <div className="md:hidden">
-              <span className="font-extrabold text-lg tracking-wider text-white">
-                RAZIN<span className="text-[#ff003c]">CRAFT</span> <span className="text-[10px] text-gray-500 font-normal uppercase">Admin</span>
-              </span>
-            </div>
+          {/* UNIVERSAL STICKY TOP APPBAR (Increased Height & Spacing) */}
+          <header className="h-20 border-b border-[#22222a] bg-[#111115]/95 backdrop-blur-md flex items-center justify-between px-6 md:px-10 sticky top-0 z-40">
             
-            {/* Desktop breadcrumb identifier */}
-            <div className="hidden md:block text-xs font-semibold text-gray-500 uppercase tracking-widest">
-              System Control Dashboard
+            {/* Dynamic Universal Short Page Title */}
+            <div className="flex items-center space-x-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff003c] shadow-[0_0_10px_#ff003c]"></span>
+              <span className="font-black text-xl tracking-wider text-white uppercase">
+                {getPageTitle()}
+              </span>
             </div>
 
             {/* Logout Button inside AppBar */}
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 bg-[#ff003c]/10 hover:bg-[#ff003c] text-[#ff003c] hover:text-white border border-[#ff003c]/25 hover:border-transparent px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer"
+              className="flex items-center space-x-2 bg-[#ff003c]/10 hover:bg-[#ff003c] text-[#ff003c] hover:text-white border border-[#ff003c]/25 hover:border-transparent px-4.5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -61,7 +69,7 @@ export default function DashboardLayout({
           </header>
 
           {/* Page Content viewport */}
-          <main className="flex-grow p-6 md:p-8 pb-24 md:pb-8 overflow-y-auto">
+          <main className="flex-grow p-6 md:p-10 pb-28 md:pb-10 overflow-y-auto">
             <div className="max-w-7xl mx-auto space-y-8">
               {children}
             </div>

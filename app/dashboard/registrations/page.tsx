@@ -27,11 +27,7 @@ export default function AdminRegistrationsPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-extrabold text-white">📝 Event Registrations List</h1>
-        <p className="text-gray-400 text-sm mt-1">Browse and filter registration records submitted by users for giveaways and gaming events.</p>
-      </div>
-
+      {/* Top Filter and count row (Local page title header moved to AppBar) */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <RegistrationFilter
           events={events}
