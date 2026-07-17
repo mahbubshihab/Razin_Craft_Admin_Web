@@ -15,24 +15,31 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
   submitting,
 }) => {
   const [formData, setFormData] = useState<SiteSettings>({
-    whatsappNumber: '',
-    siteTitle: '',
-    aboutText: '',
-    contactEmail: '',
-    discordLink: '',
-    youtubeChannelUrl: '',
-    privacyPolicy: '',
-    termsConditions: '',
-    youtubeApiKey: '',
-    youtubeChannelId: '',
+    whatsappNumber: '8801768931711',
+    siteTitle: 'RazinCraft - Official Website',
+    aboutText: 'RazinCraft is a Bangladeshi gaming content creator focused on entertaining gameplay, exciting challenges, walkthroughs, tutorials, and gaming adventures across different games.',
+    contactEmail: 'razincraft142@gmail.com',
+    discordLink: 'https://discord.gg/razincraft',
+    youtubeChannelUrl: 'https://www.youtube.com/@razincraft',
+    privacyPolicy: 'We value your privacy. We only collect details that are necessary to verify winners and registrations for giveaways.',
+    termsConditions: 'By using this website, you agree to comply with our event rules. Play fair, respect other players, and enjoy!',
+    youtubeApiKey: 'AIzaSyARqfD6NgIU2g7q5bjmMXaovOW4pRakAGY',
+    youtubeChannelId: 'UCC27GKzULucItT8cu519mig',
   });
 
   useEffect(() => {
     if (initialData) {
       setFormData({
-        ...initialData,
-        youtubeApiKey: initialData.youtubeApiKey || '',
-        youtubeChannelId: initialData.youtubeChannelId || '',
+        whatsappNumber: initialData.whatsappNumber || '8801768931711',
+        siteTitle: initialData.siteTitle || 'RazinCraft - Official Website',
+        aboutText: initialData.aboutText || 'RazinCraft is a Bangladeshi gaming content creator focused on entertaining gameplay, exciting challenges, walkthroughs, tutorials, and gaming adventures across different games.',
+        contactEmail: initialData.contactEmail || 'razincraft142@gmail.com',
+        discordLink: initialData.discordLink || 'https://discord.gg/razincraft',
+        youtubeChannelUrl: initialData.youtubeChannelUrl || 'https://www.youtube.com/@razincraft',
+        privacyPolicy: initialData.privacyPolicy || 'We value your privacy. We only collect details that are necessary to verify winners and registrations for giveaways.',
+        termsConditions: initialData.termsConditions || 'By using this website, you agree to comply with our event rules. Play fair, respect other players, and enjoy!',
+        youtubeApiKey: initialData.youtubeApiKey || 'AIzaSyARqfD6NgIU2g7q5bjmMXaovOW4pRakAGY',
+        youtubeChannelId: initialData.youtubeChannelId || 'UCC27GKzULucItT8cu519mig',
       });
     }
   }, [initialData]);
